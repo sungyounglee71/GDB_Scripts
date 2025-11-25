@@ -1,0 +1,344 @@
+Category,Command,Description,Example
+Target/Remote,target remote [host]:[port],원격 GDB 서버에 연결 (OpenOCD 기본 포트 3333),target remote localhost:3333
+Target/Remote,target extended-remote [host]:[port],확장 원격 모드로 연결 (attach 지원),target extended-remote localhost:3333
+Target/Remote,detach,원격 타겟 연결 해제,detach
+Target/Remote,info target,현재 타겟 정보 표시,info target
+Target/Remote,file [file],디버깅할 실행 파일 지정,file program.elf
+Target/Remote,load,프로그램을 타겟에 로드 (현재 file 지정 필요),load
+Target/Remote,load [file] [offset],지정된 파일을 오프셋에 로드,load program.elf 0x08000000
+Target/Remote,attach [pid],실행 중인 프로세스에 연결 (임베디드에서는 일반적으로 사용 안 함),attach 1234
+Breakpoint,break [location],지정된 위치에 breakpoint 설정,break main
+Breakpoint,break [file]:[line],특정 파일의 특정 라인에 breakpoint 설정,break main.c:42
+Breakpoint,break *[address],특정 메모리 주소에 breakpoint 설정,break *0x20000000
+Breakpoint,break [function],특정 함수에 breakpoint 설정,break handle_interrupt
+Breakpoint,break [location] if [condition],조건부 breakpoint 설정,break foo if x > 10
+Breakpoint,tbreak [location],임시 breakpoint 설정 (한 번만 작동),tbreak main
+Breakpoint,hbreak [location],하드웨어 breakpoint 설정 (Cortex-M4 최대 6개 지원),hbreak *0x20001000
+Breakpoint,thbreak [location],임시 하드웨어 breakpoint 설정,thbreak critical_section
+Breakpoint,info breakpoints,모든 breakpoint 목록 표시,info breakpoints
+Breakpoint,info break [n],특정 breakpoint 정보 표시,info break 1
+Breakpoint,disable [n],breakpoint 비활성화,disable 1
+Breakpoint,enable [n],breakpoint 활성화,enable 1
+Breakpoint,delete [n],breakpoint 삭제,delete 1
+Breakpoint,delete,모든 breakpoint 삭제,delete
+Breakpoint,clear [location],지정된 위치의 breakpoint 삭제,clear main
+Breakpoint,commands [n],breakpoint 트리거 시 실행할 명령어 설정,commands 1
+Watchpoint,watch [expression],변수나 표현식에 write watchpoint 설정,watch variable
+Watchpoint,rwatch [expression],변수나 표현식에 read watchpoint 설정,rwatch *ptr
+Watchpoint,awatch [expression],변수나 표현식에 access watchpoint 설정,awatch buffer[10]
+Watchpoint,watch [expression] if [condition],조건부 watchpoint 설정,watch variable if variable > 100
+Watchpoint,info watchpoints,모든 watchpoint 목록 표시,info watchpoints
+Watchpoint,disable [n],watchpoint 비활성화,disable 1
+Watchpoint,enable [n],watchpoint 활성화,enable 1
+Watchpoint,delete [n],watchpoint 삭제,delete 1
+Execution Control,run,프로그램 실행 시작,run
+Execution Control,continue,프로그램 계속 실행 (c와 동일),continue
+Execution Control,c,continue의 약자,c
+Execution Control,step,한 줄씩 실행 (함수 내부로 들어감),step
+Execution Control,s,step의 약자,s
+Execution Control,stepi,한 어셈블리 명령어씩 실행,stepi
+Execution Control,next,한 줄씩 실행 (함수 내부로 들어가지 않음),next
+Execution Control,n,next의 약자,n
+Execution Control,nexti,한 어셈블리 명령어씩 실행 (함수 내부로 들어가지 않음),nexti
+Execution Control,finish,현재 함수가 반환될 때까지 실행,finish
+Execution Control,until [location],지정된 위치까지 실행,until line 50
+Execution Control,return [value],현재 함수에서 즉시 반환,return 0
+Execution Control,jump [location],실행 위치를 지정된 위치로 변경,jump main
+Execution Control,kill,프로그램 실행 중단 및 종료,kill
+Execution Control,interrupt,프로그램 실행 중단 (Ctrl+C),interrupt
+Stack,backtrace,호출 스택 표시 (bt와 동일),backtrace
+Stack,bt,backtrace의 약자,bt
+Stack,bt full,모든 프레임의 상세 정보 표시,bt full
+Stack,backtrace [n],상위 n개 프레임만 표시,backtrace 5
+Stack,frame [n],특정 스택 프레임으로 이동,frame 2
+Stack,frame,현재 프레임 정보 표시,frame
+Stack,info frame,현재 프레임 정보 표시,info frame
+Stack,info locals,현재 프레임의 지역 변수 표시,info locals
+Stack,info args,현재 프레임의 함수 인자 표시,info args
+Stack,up [n],상위 스택 프레임으로 이동,up 2
+Stack,down [n],하위 스택 프레임으로 이동,down 1
+Stack,select-frame [n],프레임 선택 (변수 범위 변경),select-frame 2
+Variables,print [expression],변수나 표현식 값 출력,print x
+Variables,p [expression],print의 약자,p x
+Variables,print /[format] [expression],특정 형식으로 값 출력,print /x variable
+Variables,print /[format] [expression] [expression] ...,여러 값 출력,print /x x y z
+Variables,print /[format] [expression]@[count],배열/메모리 영역 출력,print /x buffer@10
+Variables,printf [format] [args] ...,C 스타일 printf 출력,printf "Value: 0x%08x\n" variable
+Variables,display [expression],매번 중단될 때마다 표현식 자동 출력,display variable
+Variables,display /[format] [expression],형식을 지정해 자동 출력,display /x myVar
+Variables,display /i $pc,중단 시 다음 명령어를 디스어셈블로 표시,display /i $pc
+Variables,display/x $pc,중단 시 프로그램 카운터를 16진수로 표시,display/x $pc
+Variables,info display,display 목록 표시,info display
+Variables,undisplay [n],display 제거,undisplay 1
+Variables,disable display [n],특정 display 비활성화,disable display 1
+Variables,enable display [n],특정 display 활성화,enable display 1
+Variables,set [variable] = [value],변수 값 설정,set x = 10
+Variables,set [variable] = [expression],표현식 결과로 변수 설정,set x = y + z
+Variables,whatis [expression],표현식의 타입 표시,whatis variable
+Variables,ptype [expression],상세한 타입 정보 표시,ptype struct_name
+Variables,ptype [type],타입 정의 정보 표시,ptype struct my_struct
+Variables,ptype /o [type],타입 정의 정보 표시 (오프셋 포함),ptype /o struct my_struct
+Variables,ptype /m [type],타입 정의 정보 표시 (메서드 포함, C++),ptype /m class MyClass
+Variables,ptype /t [type],타입 정의 정보 표시 (typedef 포함),ptype /t my_type
+Variables,ptype /r [type],타입 정의 정보 표시 (raw 타입),ptype /r struct my_struct
+Registers,info registers,모든 레지스터 값 표시,info registers
+Registers,info registers [regname],특정 레지스터 값 표시,info registers r0
+Registers,info registers [regname] [regname] ...,여러 레지스터 표시,info registers r0 r1 sp lr pc
+Registers,print $[regname],레지스터 값 출력,print $r0
+Registers,set $[regname] = [value],레지스터 값 설정,set $r0 = 0x12345678
+Registers,info all-registers,모든 레지스터 포함 특수 레지스터 표시,info all-registers
+Registers,info register [regname],특정 레지스터 상세 정보,info register pc
+ARM Cortex-M Specific,info registers r0-r15,ARM 일반 레지스터 표시,info registers r0-r15
+ARM Cortex-M Specific,info registers sp lr pc,ARM 특수 레지스터 표시,info registers sp lr pc
+ARM Cortex-M Specific,info registers xpsr,프로그램 상태 레지스터 표시,info registers xpsr
+ARM Cortex-M Specific,info registers control,CONTROL 레지스터 표시,info registers control
+ARM Cortex-M Specific,info registers basepri,BASEPRI 레지스터 표시,info registers basepri
+ARM Cortex-M Specific,info registers faultmask,FAULTMASK 레지스터 표시,info registers faultmask
+ARM Cortex-M Specific,info registers primask,PRIMASK 레지스터 표시,info registers primask
+ARM Cortex-M Specific,print $xpsr,XPSR 레지스터 값 출력,print $xpsr
+ARM Cortex-M Specific,print $control,CONTROL 레지스터 값 출력,print $control
+ARM Cortex-M Specific,print $basepri,BASEPRI 레지스터 값 출력,print $basepri
+ARM Cortex-M Specific,print $faultmask,FAULTMASK 레지스터 값 출력,print $faultmask
+ARM Cortex-M Specific,print $primask,PRIMASK 레지스터 값 출력,print $primask
+ARM Cortex-M Specific,print $msp,MSP (Main Stack Pointer) 값 출력,print $msp
+ARM Cortex-M Specific,print $psp,PSP (Process Stack Pointer) 값 출력,print $psp
+Memory,x/[count][format][size] [address],메모리 덤프 (examine),x/10xw 0x20000000
+Memory,x/[count]x [address],메모리를 16진수로 표시 (기본 단위),x/10x 0x20000000
+Memory,x/[count]xw [address],메모리를 word(4바이트) 단위 16진수로 표시,x/10xw 0x20000000
+Memory,x/[count]xh [address],메모리를 halfword(2바이트) 단위 16진수로 표시,x/10xh 0x20000000
+Memory,x/[count]xb [address],메모리를 byte 단위 16진수로 표시,x/10xb 0x20000000
+Memory,x/[count]dw [address],메모리를 word 단위 부호 있는 10진수로 표시,x/10dw 0x20000000
+Memory,x/[count]uw [address],메모리를 word 단위 부호 없는 10진수로 표시,x/10uw 0x20000000
+Memory,x/[count]o [address],메모리를 8진수로 표시,x/10o 0x20000000
+Memory,x/[count]t [address],메모리를 2진수로 표시,x/10t 0x20000000
+Memory,x/[count]a [address],메모리를 주소로 해석하여 표시,x/10a 0x20000000
+Memory,x/[count]i [address],메모리를 어셈블리 명령어로 디스어셈블,x/10i 0x20000000
+Memory,x/i $pc,프로그램 카운터 위치의 어셈블리 명령어 표시,x/i $pc
+Memory,x/32wx $sp,스택 포인터부터 32개 word를 16진수로 표시,x/32wx $sp
+Memory,x/[count]c [address],메모리를 문자(ASCII)로 표시,x/10c 0x20000000
+Memory,x/[count]s [address],메모리를 문자열로 표시 (NULL 종료),x/s 0x20000000
+Memory,print /[format] [address],메모리 주소의 값을 특정 형식으로 출력,print /x *0x20000000
+Memory,print /x *[address]@[count],메모리 영역을 16진수로 출력,print /x *0x20000000@10
+Memory,set {[type]} [address] = [value],메모리에 값 쓰기,set {int} 0x20000000 = 10
+Memory,set {[type]} [address] = {[values]},메모리 블록에 값 쓰기,set {int} 0x20000000 = {10, 20, 30}
+Memory,find [start] [end] [value],메모리 범위에서 값 검색,find 0x20000000 0x20001000 0x12345678
+Memory,compare-sections [section],섹션과 메모리 비교,compare-sections .text
+Memory,mem [start] [end],메모리 영역 정보 표시,mem 0x20000000 0x20001000
+Memory,info proc mappings,프로세스 메모리 맵 표시 (임베디드에서는 일반적으로 사용 안 함),info proc mappings
+Monitor Commands,monitor reset,타겟 리셋 (OpenOCD/J-Link),monitor reset
+Monitor Commands,monitor reset halt,리셋 후 halt 상태로,monitor reset halt
+Monitor Commands,monitor reset run,리셋 후 실행 시작,monitor reset run
+Monitor Commands,monitor reset init,리셋 후 초기화 상태로,monitor reset init
+Monitor Commands,monitor threads,모든 스레드 목록 표시 (OpenOCD),monitor threads
+Monitor Commands,monitor halt,타겟 halt,monitor halt
+Monitor Commands,monitor resume [address],타겟 실행 재개 (선택적 주소),monitor resume
+Monitor Commands,monitor resume,타겟 실행 재개,monitor resume
+Monitor Commands,monitor step [address],한 단계 실행 (선택적 주소),monitor step
+Monitor Commands,monitor step,한 단계 실행,monitor step
+Monitor Commands,monitor soft_reset_halt,소프트웨어 리셋 후 halt,monitor soft_reset_halt
+Monitor Commands,monitor poll,타겟 상태 폴링,monitor poll
+Monitor Commands,monitor arm semihosting enable,ARM semihosting 활성화,monitor arm semihosting enable
+Monitor Commands,monitor arm semihosting disable,ARM semihosting 비활성화,monitor arm semihosting disable
+Monitor Commands,monitor arm semihosting_fileio enable,ARM semihosting 파일 I/O 활성화,monitor arm semihosting_fileio enable
+Monitor Commands,monitor arm semihosting_fileio disable,ARM semihosting 파일 I/O 비활성화,monitor arm semihosting_fileio disable
+Monitor Commands,monitor flash write_image [file] [addr] [format],플래시에 이미지 쓰기,monitor flash write_image file.elf 0x08000000
+Monitor Commands,monitor flash write_image erase [file] [addr],플래시 지우고 이미지 쓰기,monitor flash write_image erase file.elf 0x08000000
+Monitor Commands,monitor flash erase_sector [first] [last],플래시 섹터 지우기,monitor flash erase_sector 0 15
+Monitor Commands,monitor flash erase_address [address] [length],플래시 주소 범위 지우기,monitor flash erase_address 0x08000000 0x1000
+Monitor Commands,monitor flash info [bank],플래시 뱅크 정보 표시,monitor flash info 0
+Monitor Commands,monitor flash banks,플래시 뱅크 목록 표시,monitor flash banks
+Monitor Commands,monitor flash probe [bank],플래시 뱅크 프로브,monitor flash probe 0
+Monitor Commands,monitor flash protect [bank] [first] [last] [on|off],플래시 보호 설정,monitor flash protect 0 0 15 off
+Monitor Commands,monitor flash protect [bank] [first] last [on|off],플래시 보호 설정 (last 키워드 사용),monitor flash protect 0 0 last off
+Monitor Commands,monitor mww [addr] [value],메모리 쓰기 (word, 32-bit),monitor mww 0x40000000 0x12345678
+Monitor Commands,monitor mwh [addr] [value],메모리 쓰기 (halfword, 16-bit),monitor mwh 0x40000000 0x1234
+Monitor Commands,monitor mwb [addr] [value],메모리 쓰기 (byte, 8-bit),monitor mwb 0x40000000 0x12
+Monitor Commands,monitor mdw [addr] [count],메모리 읽기 (word, 32-bit),monitor mdw 0x40000000 16
+Monitor Commands,monitor mdh [addr] [count],메모리 읽기 (halfword, 16-bit),monitor mdh 0x40000000 16
+Monitor Commands,monitor mdb [addr] [count],메모리 읽기 (byte, 8-bit),monitor mdb 0x40000000 16
+Monitor Commands,monitor mww_b [addr] [value] [count],메모리 블록 쓰기 (word),monitor mww_b 0x40000000 0x12345678 16
+Monitor Commands,monitor mdw_b [addr] [count],메모리 블록 읽기 (word),monitor mdw_b 0x40000000 16
+Monitor Commands,monitor fill [addr] [value] [count],메모리 영역 채우기,monitor fill 0x20000000 0xDEADBEEF 256
+Monitor Commands,monitor reg [regname] [value],레지스터 쓰기,monitor reg r0 0x12345678
+Monitor Commands,monitor reg [regname],레지스터 읽기,monitor reg r0
+Monitor Commands,monitor cortex_m reset_config [srst|sysresetreq],Cortex-M 리셋 설정,monitor cortex_m reset_config sysresetreq
+Monitor Commands,monitor cortex_m maskisr [on|off],Cortex-M 인터럽트 마스킹,monitor cortex_m maskisr on
+Monitor Commands,monitor cortex_m disable_wkpts [on|off],Cortex-M watchpoint 비활성화,monitor cortex_m disable_wkpts off
+Monitor Commands,monitor cortex_m vector_catch [all|none|handlers|bus|mem|irq|state|hard],Cortex-M 벡터 캐치 설정,monitor cortex_m vector_catch all
+Monitor Commands,monitor cortex_m vector_catch,현재 벡터 캐치 설정 표시,monitor cortex_m vector_catch
+Monitor Commands,monitor cortex_m dbginit,디버거 초기화,monitor cortex_m dbginit
+Monitor Commands,monitor cortex_m enable_breakpoints [on|off],Cortex-M breakpoint 활성화,monitor cortex_m enable_breakpoints on
+Monitor Commands,monitor adapter speed [kHz],어댑터 속도 설정,monitor adapter speed 1000
+Monitor Commands,monitor adapter speed,현재 어댑터 속도 표시,monitor adapter speed
+Monitor Commands,monitor adapter_nsrst_delay [ms],리셋 신호 지연 설정,monitor adapter_nsrst_delay 100
+Monitor Commands,monitor adapter_nsrst_assert_width [ms],리셋 신호 폭 설정,monitor adapter_nsrst_assert_width 100
+Monitor Commands,monitor jtag_reset [trst|srst|trst_and_srst],JTAG 리셋,monitor jtag_reset trst_and_srst
+Monitor Commands,monitor jtag_ntrst_delay [ms],JTAG 리셋 지연,monitor jtag_ntrst_delay 100
+Monitor Commands,monitor jtag_ntrst_assert_width [ms],JTAG 리셋 신호 폭,monitor jtag_ntrst_assert_width 100
+Monitor Commands,monitor jlink config [speed] [rtck],J-Link 설정,monitor jlink config 1000 0
+Monitor Commands,monitor jlink info,J-Link 정보 표시,monitor jlink info
+Monitor Commands,monitor jlink serial [serial_number],J-Link 시리얼 번호 설정,monitor jlink serial 12345678
+Monitor Commands,monitor jlink usb [usb_address],J-Link USB 주소 설정,monitor jlink usb 0
+Monitor Commands,monitor jlink emucom [enable|disable],J-Link EmuCom 활성화/비활성화,monitor jlink emucom enable
+Monitor Commands,monitor jlink emucom read [port],J-Link EmuCom 읽기,monitor jlink emucom read 0
+Monitor Commands,monitor jlink emucom write [port] [data],J-Link EmuCom 쓰기,monitor jlink emucom write 0 0x12
+Monitor Commands,monitor jlink rtt [setup|server|client] [address],J-Link RTT 설정,monitor jlink rtt setup 0x20000000
+Monitor Commands,monitor jlink rtt server [port],J-Link RTT 서버 시작,monitor jlink rtt server 19021
+Monitor Commands,monitor jlink rtt client [port],J-Link RTT 클라이언트 연결,monitor jlink rtt client 19021
+Monitor Commands,monitor jlink swo [enable|disable],J-Link SWO 활성화/비활성화,monitor jlink swo enable
+Monitor Commands,monitor jlink swo [speed],J-Link SWO 속도 설정,monitor jlink swo 1000000
+Monitor Commands,monitor jlink swo [target_buffer] [start],J-Link SWO 타겟 버퍼 시작,monitor jlink swo 0x20000000 0
+Monitor Commands,monitor jlink swo [target_buffer] [stop],J-Link SWO 타겟 버퍼 중지,monitor jlink swo 0x20000000 1
+Monitor Commands,monitor jlink swo [target_buffer] [status],J-Link SWO 타겟 버퍼 상태,monitor jlink swo 0x20000000 2
+Monitor Commands,monitor jlink swo [target_buffer] [read] [size],J-Link SWO 타겟 버퍼 읽기,monitor jlink swo 0x20000000 3 256
+Monitor Commands,monitor jlink swo [target_buffer] [clear],J-Link SWO 타겟 버퍼 클리어,monitor jlink swo 0x20000000 4
+Monitor Commands,monitor jlink swo [target_buffer] [list],J-Link SWO 타겟 버퍼 목록,monitor jlink swo 0x20000000 5
+Monitor Commands,monitor jlink swo [target_buffer] [start_addr] [size],J-Link SWO 타겟 버퍼 설정,monitor jlink swo 0x20000000 0x20000000 4096
+Monitor Commands,monitor jlink swo [target_buffer] [name] [name],J-Link SWO 타겟 버퍼 이름 설정,monitor jlink swo 0x20000000 6 "buffer1"
+Monitor Commands,monitor jlink swo [target_buffer] [name],J-Link SWO 타겟 버퍼 이름 읽기,monitor jlink swo 0x20000000 7
+Monitor Commands,monitor jlink swo [target_buffer] [flags] [flags],J-Link SWO 타겟 버퍼 플래그 설정,monitor jlink swo 0x20000000 8 0
+Monitor Commands,monitor jlink swo [target_buffer] [flags],J-Link SWO 타겟 버퍼 플래그 읽기,monitor jlink swo 0x20000000 9
+Monitor Commands,monitor jlink swo [target_buffer] [size] [size],J-Link SWO 타겟 버퍼 크기 설정,monitor jlink swo 0x20000000 10 4096
+Monitor Commands,monitor jlink swo [target_buffer] [size],J-Link SWO 타겟 버퍼 크기 읽기,monitor jlink swo 0x20000000 11
+Monitor Commands,monitor jlink swo [target_buffer] [read_pos] [read_pos],J-Link SWO 타겟 버퍼 읽기 위치 설정,monitor jlink swo 0x20000000 12 0
+Monitor Commands,monitor jlink swo [target_buffer] [read_pos],J-Link SWO 타겟 버퍼 읽기 위치 읽기,monitor jlink swo 0x20000000 13
+Monitor Commands,monitor jlink swo [target_buffer] [write_pos] [write_pos],J-Link SWO 타겟 버퍼 쓰기 위치 설정,monitor jlink swo 0x20000000 14 0
+Monitor Commands,monitor jlink swo [target_buffer] [write_pos],J-Link SWO 타겟 버퍼 쓰기 위치 읽기,monitor jlink swo 0x20000000 15
+Monitor Commands,monitor jlink swo [target_buffer] [flags] [flags],J-Link SWO 타겟 버퍼 플래그 설정,monitor jlink swo 0x20000000 16 0
+Monitor Commands,monitor jlink swo [target_buffer] [flags],J-Link SWO 타겟 버퍼 플래그 읽기,monitor jlink swo 0x20000000 17
+Monitor Commands,monitor jlink swo [target_buffer] [read] [size] [offset],J-Link SWO 타겟 버퍼 읽기 (오프셋 포함),monitor jlink swo 0x20000000 18 256 0
+Monitor Commands,monitor jlink swo [target_buffer] [read] [size] [offset] [format],J-Link SWO 타겟 버퍼 읽기 (포맷 포함),monitor jlink swo 0x20000000 19 256 0 0
+Monitor Commands,monitor jlink swo [target_buffer] [read] [size] [offset] [format] [flags],J-Link SWO 타겟 버퍼 읽기 (플래그 포함),monitor jlink swo 0x20000000 20 256 0 0 0
+Scripts,source [file],GDB 스크립트 파일 실행,source debug.gdb
+Scripts,define [command],사용자 정의 명령어 생성,define mycmd
+Scripts,document [command],사용자 정의 명령어에 문서 추가,document mycmd
+Scripts,help [command],명령어 도움말 표시,help break
+Scripts,info functions,모든 함수 목록 표시,info functions
+Scripts,info functions [regex],정규식으로 함수 검색,info functions ^init
+Scripts,info variables,모든 변수 목록 표시,info variables
+Scripts,info variables [regex],정규식으로 변수 검색,info variables ^global
+Scripts,info types [regex],정규식으로 타입 검색,info types struct
+Scripts,info sources,모든 소스 파일 목록 표시,info sources
+Scripts,info files,로드된 파일 및 섹션 정보 표시,info files
+Scripts,info address [symbol],심볼의 주소 정보,info address main
+Program Info,info program,프로그램 실행 상태 정보,info program
+Program Info,info line [location],특정 위치의 소스 정보,info line main.c:42
+Program Info,info address [symbol],심볼의 주소 정보,info address main
+Program Info,info vector,인터럽트 벡터 테이블 정보 표시,info vector
+Program Info,list [location],소스 코드 표시,list main
+Program Info,list [start],[end],소스 코드 범위 표시,list 10,20
+Program Info,list [line],특정 라인 주변 소스 코드 표시,list 42
+Program Info,list,이전 위치의 소스 코드 계속 표시,list
+Program Info,disassemble [location],어셈블리 코드 디스어셈블,disassemble main
+Program Info,disassemble /m [location],소스와 어셈블리 혼합 표시,disassemble /m main
+Program Info,disassemble /r [location],원시 바이트와 어셈블리 함께 표시,disassemble /r main
+Program Info,disassemble /s [location],소스 코드와 어셈블리 함께 표시,disassemble /s main
+Program Info,disassemble [start],[end],주소 범위 디스어셈블,disassemble 0x08000000,0x08001000
+Program Info,disassemble [function],함수 디스어셈블,disassemble my_function
+Program Info,disassemble /m [function],함수 소스와 어셈블리 혼합 표시,disassemble /m my_function
+Expression,print [expression],표현식 평가 및 출력,print x + y
+Expression,print /[format] [expression],형식 지정 출력,print /x x + y
+Expression,print /[format] [expression]@[count],배열/메모리 영역 출력,print /x array@10
+Expression,printf [format] [args] ...,C 스타일 printf 출력,printf "Sum: %d\n" sum
+Expression,output [expression],값 출력 (newline 없음),output variable
+Expression,output /[format] [expression],형식 지정 출력 (newline 없음),output /x variable
+Expression,call [function]([args]),함수 호출 및 결과 출력,call my_function(10, 20)
+Expression,set [variable] = [expression],표현식 결과를 변수에 저장,set result = x + y
+Expression,whatis [expression],표현식의 타입 표시,whatis variable
+Expression,ptype [expression],상세한 타입 정보 표시,ptype struct_name
+Expression,ptype [type],타입 정의 정보 표시,ptype struct my_struct
+Expression,ptype /o [type],타입 정의 정보 표시 (오프셋 포함),ptype /o struct my_struct
+Expression,ptype /m [type],타입 정의 정보 표시 (메서드 포함, C++),ptype /m class MyClass
+Expression,ptype /t [type],타입 정의 정보 표시 (typedef 포함),ptype /t my_type
+Expression,ptype /r [type],타입 정의 정보 표시 (raw 타입),ptype /r struct my_struct
+Hooks,define hook-[command],명령어 실행 전 후킹,define hook-stop
+Hooks,define hookpost-[command],명령어 실행 후 후킹,define hookpost-stop
+Hooks,define hook-[command]-[phase],명령어 특정 단계 후킹,define hook-stop-quiet
+Misc,set [variable] [value],GDB 설정 변수 변경,set print pretty on
+Misc,show [variable],GDB 설정 변수 표시,show print pretty
+Misc,show version,GDB 버전 정보 표시,show version
+Misc,show architecture,현재 아키텍처 표시,show architecture
+Misc,show endian,바이트 순서 표시,show endian
+Misc,set logging on [file],로그 파일에 출력 저장,set logging on debug.log
+Misc,set logging off,로깅 비활성화,set logging off
+Misc,set logging overwrite on,로그 파일 덮어쓰기,set logging overwrite on
+Misc,set logging overwrite off,로그 파일 추가 모드,set logging overwrite off
+Misc,set logging redirect on,콘솔 출력을 로그로만 리다이렉트,set logging redirect on
+Misc,info breakpoints,모든 breakpoint 표시,info breakpoints
+Misc,info watchpoints,모든 watchpoint 표시,info watchpoints
+Misc,info signals,신호 정보 표시 (임베디드에서는 일반적으로 사용 안 함),info signals
+Misc,info threads,모든 스레드 표시 (RTOS),info threads
+Misc,thread [n],특정 스레드로 전환,thread 2
+Misc,thread apply [n] [command],특정 스레드에 명령어 적용,thread apply 2 backtrace
+Misc,thread apply all [command],모든 스레드에 명령어 적용,thread apply all backtrace
+Misc,info proc,프로세스 정보 표시 (임베디드에서는 일반적으로 사용 안 함),info proc
+Settings,set pagination off,페이지네이션 비활성화로 출력 자동 스크롤,set pagination off
+Settings,set pagination on,페이지네이션 활성화,set pagination on
+Settings,set confirm off,파괴적 명령어 확인 프롬프트 비활성화,set confirm off
+Settings,set confirm on,파괴적 명령어 확인 프롬프트 활성화,set confirm on
+Settings,set breakpoint pending on,심볼 로딩 전 breakpoint 허용,set breakpoint pending on
+Settings,set breakpoint pending off,심볼 로딩 전 breakpoint 거부,set breakpoint pending off
+Settings,set disassemble-next-line on,중단 시 다음 명령어 디스어셈블 표시,set disassemble-next-line on
+Settings,set disassemble-next-line off,중단 시 다음 명령어 디스어셈블 비활성화,set disassemble-next-line off
+Settings,set disassembly-flavor [intel|att],디스어셈블 출력 형식 설정 (x86 아키텍처 전용),set disassembly-flavor intel
+Settings,set print pretty on,구조체/배열 예쁘게 출력,set print pretty on
+Settings,set print pretty off,구조체/배열 기본 형식 출력,set print pretty off
+Settings,set print elements 0,배열/컨테이너 전체 요소 출력 (0=제한 없음),set print elements 0
+Settings,set print elements [n],배열/컨테이너 출력 제한,set print elements 100
+Settings,set print array on,배열 출력 활성화,set print array on
+Settings,set print array off,배열 출력 비활성화,set print array off
+Settings,set print array-indexes on,배열 인덱스 출력 활성화,set print array-indexes on
+Settings,set print array-indexes off,배열 인덱스 출력 비활성화,set print array-indexes off
+Settings,set print null-stop on,NULL 이후 문자열 출력 중지,set print null-stop on
+Settings,set print null-stop off,NULL 이후 문자열 출력 계속,set print null-stop off
+Settings,set scheduler-locking step,단일 스레드 스텝 실행(다른 스레드 스케줄링 잠금),set scheduler-locking step
+Settings,set scheduler-locking off,모든 스레드 스케줄링 활성화,set scheduler-locking off
+Settings,set history save on,GDB 종료 후 명령 기록 저장,set history save on
+Settings,set history save off,GDB 종료 후 명령 기록 저장 안 함,set history save off
+Settings,set remotetimeout [sec],원격 타겟 통신 타임아웃 설정,set remotetimeout 5
+Settings,set target-async on,비동기 타겟 모드 활성화,set target-async on
+Settings,set target-async off,동기 타겟 모드 활성화,set target-async off
+Settings,set mem inaccessible-by-default off,접근 불가 메모리 접근 시도 허용(임베디드 환경 편의),set mem inaccessible-by-default off
+Settings,set mem inaccessible-by-default on,접근 불가 메모리 접근 시도 거부,set mem inaccessible-by-default on
+Settings,set print object on,가상 함수 테이블을 이용해 실제 객체 타입 출력,set print object on
+Settings,set print object off,가상 함수 테이블 사용 안 함,set print object off
+Settings,set print union on,공용체 필드 모두 출력,set print union on
+Settings,set print union off,공용체 활성 필드만 출력,set print union off
+Settings,set print static-members on,정적 멤버 출력,set print static-members on
+Settings,set print static-members off,정적 멤버 출력 안 함,set print static-members off
+Settings,set print vtbl on,가상 함수 테이블 출력,set print vtbl on
+Settings,set print vtbl off,가상 함수 테이블 출력 안 함,set print vtbl off
+Settings,set print demangle on,C++ 이름 디맹글링,set print demangle on
+Settings,set print demangle off,C++ 이름 디맹글링 안 함,set print demangle off
+Settings,set print sevenbit-strings on,8비트 문자를 이스케이프 시퀀스로 출력,set print sevenbit-strings on
+Settings,set print sevenbit-strings off,8비트 문자를 그대로 출력,set print sevenbit-strings off
+Settings,set print address on,주소 정보 출력,set print address on
+Settings,set print address off,주소 정보 출력 안 함,set print address off
+Settings,set print symbol-filename on,심볼 파일명 출력,set print symbol-filename on
+Settings,set print symbol-filename off,심볼 파일명 출력 안 함,set print symbol-filename off
+Settings,set architecture arm,ARM 아키텍처 설정,set architecture arm
+Settings,set endian little,리틀 엔디안 설정,set endian little
+Settings,set endian big,빅 엔디안 설정,set endian big
+Settings,set gnutarget [target],바이너리 파일 타겟 형식 설정,set gnutarget elf32-littlearm
+Maintenance,maint info sections,모든 섹션 정보 표시,maint info sections
+Maintenance,maint info sections [regex],정규식으로 섹션 검색,maint info sections \.text
+Maintenance,maint info breakpoints,breakpoint 내부 정보 표시,maint info breakpoints
+Maintenance,maint info registers,레지스터 내부 정보 표시,maint info registers
+Maintenance,maint info program-spaces,프로그램 공간 정보 표시,maint info program-spaces
+Maintenance,maint info symtabs,심볼 테이블 정보 표시,maint info symtabs
+Maintenance,maint info psymtabs,부분 심볼 테이블 정보 표시,maint info psymtabs
+Maintenance,maint print symbols,심볼 정보 출력,maint print symbols
+Maintenance,maint print registers,레지스터 정보 출력,maint print registers
+Maintenance,maint print raw-registers,원시 레지스터 정보 출력,maint print raw-registers
+Maintenance,maint print objfiles,객체 파일 정보 출력,maint print objfiles
+Maintenance,maint print statistics,통계 정보 출력,maint print statistics
+Maintenance,maint check-symtabs,심볼 테이블 검사,maint check-symtabs
+Maintenance,maint expand-symtabs,심볼 테이블 확장,maint expand-symtabs
+Maintenance,maint set internal-error [on|off],내부 오류 메시지 설정,maint set internal-error on
+Maintenance,maint set internal-warning [on|off],내부 경고 메시지 설정,maint set internal-warning on
+Maintenance,maint set target-async [on|off],타겟 비동기 모드 설정,maint set target-async on
+Maintenance,maint info target,타겟 내부 정보 표시,maint info target
+Maintenance,maint print target-stack,타겟 스택 정보 출력,maint print target-stack
+Maintenance,maint print architecture,아키텍처 정보 출력,maint print architecture
+Maintenance,maint print user-registers,사용자 레지스터 정보 출력,maint print user-registers
+Maintenance,maint print cooked-registers,처리된 레지스터 정보 출력,maint print cooked-registers
